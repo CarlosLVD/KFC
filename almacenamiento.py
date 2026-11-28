@@ -123,3 +123,19 @@ def crear_respaldo():
     destino.close()
 
     return True
+
+def restaurar_respaldo():
+
+    try:
+        origen = open(RESPALDO, "rb")
+        contenido = origen.read()
+        origen.close()
+
+    except FileNotFoundError:
+        return False
+
+    destino = open(ARCHIVO, "wb")
+    destino.write(contenido)
+    destino.close()
+
+    return True
