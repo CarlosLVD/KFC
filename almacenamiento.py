@@ -32,3 +32,11 @@ def guardar_todas(recepciones):
         archivo.write(linea + "\n")
 
     archivo.close()
+
+def agregar_recepcion(recepcion):
+    archivo = open(ARCHIVO, "a", encoding="utf-8")
+
+    linea = "|".join(recepcion)
+    archivo.write(linea + "\n")
+
+    archivo.close()
