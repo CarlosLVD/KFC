@@ -95,3 +95,15 @@ def actualizar_recepcion(guia, solicitadas, recibidas, diferencia):
     guardar_todas(recepciones)
 
     return True
+
+def eliminar_recepcion(guia):
+    recepciones = cargar_recepciones()
+    posicion = obtener_posicion(recepciones, guia)
+
+    if posicion == -1:
+        return False
+
+    recepciones.pop(posicion)
+    guardar_todas(recepciones)
+
+    return True
