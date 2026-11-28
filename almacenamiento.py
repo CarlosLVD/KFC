@@ -107,3 +107,19 @@ def eliminar_recepcion(guia):
     guardar_todas(recepciones)
 
     return True
+
+def crear_respaldo():
+
+    try:
+        origen = open(ARCHIVO, "rb")
+        contenido = origen.read()
+        origen.close()
+
+    except FileNotFoundError:
+        return False
+
+    destino = open(RESPALDO, "wb")
+    destino.write(contenido)
+    destino.close()
+
+    return True
