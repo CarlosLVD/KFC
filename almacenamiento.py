@@ -40,3 +40,11 @@ def agregar_recepcion(recepcion):
     archivo.write(linea + "\n")
 
     archivo.close()
+
+def obtener_posicion(recepciones, guia):
+
+    for i in range(len(recepciones)):
+        if recepciones[i][0].upper() == guia.strip().upper():
+            return i
+
+    return -1
