@@ -48,3 +48,21 @@ def obtener_posicion(recepciones, guia):
             return i
 
     return -1
+
+def buscar_recepcion(guia):
+    recepciones = cargar_recepciones()
+    posicion = obtener_posicion(recepciones, guia)
+
+    if posicion == -1:
+        return None
+
+    return recepciones[posicion]
+
+
+def existe_guia(guia):
+    recepcion = buscar_recepcion(guia)
+
+    if recepcion is None:
+        return False
+
+    return True
