@@ -23,3 +23,12 @@ def cargar_recepciones():
         pass
 
     return recepciones
+
+def guardar_todas(recepciones):
+    archivo = open(ARCHIVO, "w", encoding="utf-8")
+
+    for datos in recepciones:
+        linea = "|".join(datos)
+        archivo.write(linea + "\n")
+
+    archivo.close()
