@@ -80,3 +80,18 @@ def buscar_por_texto(texto):
             resultados.append(datos)
 
     return resultados
+
+def actualizar_recepcion(guia, solicitadas, recibidas, diferencia):
+    recepciones = cargar_recepciones()
+    posicion = obtener_posicion(recepciones, guia)
+
+    if posicion == -1:
+        return False
+
+    recepciones[posicion][4] = str(solicitadas)
+    recepciones[posicion][5] = str(recibidas)
+    recepciones[posicion][6] = str(diferencia)
+
+    guardar_todas(recepciones)
+
+    return True
