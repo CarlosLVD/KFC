@@ -66,3 +66,17 @@ def existe_guia(guia):
         return False
 
     return True
+
+def buscar_por_texto(texto):
+    texto = texto.strip().lower()
+    recepciones = cargar_recepciones()
+    resultados = []
+
+    for datos in recepciones:
+        proveedor = datos[1].lower()
+        producto = datos[2].lower()
+
+        if texto in proveedor or texto in producto:
+            resultados.append(datos)
+
+    return resultados
