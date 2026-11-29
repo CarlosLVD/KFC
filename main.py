@@ -2,7 +2,8 @@
 from almacenamiento import (
     cargar_recepciones,
     agregar_recepcion,
-    buscar_recepcion
+    buscar_recepcion,
+    existe_guia
 )
 from utilidades import (
     validar_guia,
@@ -34,6 +35,10 @@ def menu():
 
             if not validar_guia(guia):
                 print("Número de guía inválido (mínimo 6 caracteres, sin espacios ni |).")
+                continue
+
+            if existe_guia(guia):
+                print("Esa guía ya fue registrada.")
                 continue
 
             proveedor = input("Nombre del proveedor: ").strip()
