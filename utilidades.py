@@ -84,3 +84,37 @@ def mostrar_recepciones(recepciones):
 
     for datos in recepciones:
         mostrar_recepcion(datos)
+
+
+# Mostrar una tabla compacta: [:14] recorta y ljust alinea (Tema 4)
+def mostrar_tabla(recepciones, titulo):
+
+    if len(recepciones) == 0:
+        print("No hay recepciones para mostrar.")
+        return
+
+    print("\n=====", titulo, "=====")
+    print("GUÍA".ljust(15), "PROVEEDOR".ljust(14), "PRODUCTO".ljust(17), "SOL.", "REC.", "ESTADO")
+
+    for datos in recepciones:
+
+        guia = datos[0][:14]
+        proveedor = datos[1][:13]
+        producto = datos[2][:16]
+        estado = obtener_estado(int(datos[6]))
+
+        print(guia.ljust(15), proveedor.ljust(14), producto.ljust(17),
+              datos[4].rjust(4), datos[5].rjust(4), estado)
+
+
+# Quedarse solo con las recepciones incompletas (con faltantes)
+def filtrar_incompletas(recepciones):
+
+    incompletas = []
+
+    for datos in recepciones:
+
+        if int(datos[6]) > 0:
+            incompletas.append(datos)
+
+    return incompletas
