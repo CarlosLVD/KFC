@@ -4,9 +4,14 @@
 # Tema 4: cadenas de caracteres y arreglos paralelos
 # Tema 7: recursividad
 
+# Si la regla cambia, se modifica en un solo lugar (Tema 6)
+LARGO_MINIMO_GUIA = 6
+
+
 # Validar el número de guía
 def validar_guia(guia):
-    return len(guia.strip()) >= 6
+    guia = guia.strip()
+    return len(guia) >= LARGO_MINIMO_GUIA and "|" not in guia and " " not in guia
 
 
 # Validar que los textos no estén vacíos
