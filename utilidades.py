@@ -139,3 +139,21 @@ def ordenar_por_guia(recepciones):
         lista[menor] = auxiliar
 
     return lista
+
+
+# Ordenar por faltantes de mayor a menor con el método burbuja (Tema 3)
+def ordenar_por_faltantes(recepciones):
+
+    lista = recepciones[:]
+    n = len(lista)
+
+    for i in range(n - 1):
+
+        for j in range(n - 1 - i):
+
+            if int(lista[j][6]) < int(lista[j + 1][6]):
+                auxiliar = lista[j]
+                lista[j] = lista[j + 1]
+                lista[j + 1] = auxiliar
+
+    return lista
