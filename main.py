@@ -1,0 +1,110 @@
+# Importar funciones de los módulos
+from almacenamiento import (
+    cargar_recepciones,
+    agregar_recepcion,
+    buscar_recepcion
+)
+from utilidades import (
+    validar_guia,
+    validar_texto,
+    validar_cantidad,
+    calcular_diferencia,
+    mostrar_recepcion,
+    mostrar_recepciones
+)
+
+
+# Menú principal
+def menu():
+
+    while True:
+
+        print("\n===== CONTROL DE RECEPCIÓN DE PRODUCTOS KFC =====")
+        print("1. Registrar recepción")
+        print("2. Mostrar recepciones")
+        print("3. Buscar recepción por guía")
+        print("4. Salir")
+
+        opcion = input("Seleccione una opción: ").strip()
+
+        # Registrar una recepción
+        if opcion == "1":
+
+            guia = input("Número de guía: ").strip()
+
+            if not validar_guia(guia):
+                print("Número de guía inválido (mínimo 6 caracteres, sin espacios ni |).")
+                continue
+
+            proveedor = input("Nombre del proveedor: ").strip()
+
+            if not validar_texto(proveedor):
+                print("El proveedor no puede estar vacío ni contener |.")
+                continue
+
+            producto = input("Nombre del producto: ").strip()
+
+            if not validar_texto(producto):
+                print("El producto no puede estar vacío ni contener |.")
+                continue
+
+            presentacion = input("Presentación del producto: ").strip()
+
+            if not validar_texto(presentacion):
+                print("La presentación no puede estar vacía ni contener |.")
+                continue
+
+            solicitadas = input("Cantidad solicitada: ").strip()
+
+            if not validar_cantidad(solicitadas):
+                print("La cantidad solicitada debe ser mayor que cero.")
+                continue
+
+            recibidas = input("Cantidad recibida: ").strip()
+
+            if not validar_cantidad(recibidas, permitir_cero=True):
+                print("La cantidad recibida no puede ser negativa.")
+                continue
+
+            solicitadas = int(solicitadas)
+            recibidas = int(recibidas)
+            diferencia = calcular_diferencia(solicitadas, recibidas)
+
+            recepcion = [guia, proveedor, producto, presentacion,
+                         str(solicitadas), str(recibidas), str(diferencia)]
+
+            agregar_recepcion(recepcion)
+
+            print("Recepción registrada correctamente.")
+            mostrar_recepcion(recepcion)
+
+        # Mostrar las recepciones
+        elif opcion == "2":
+
+            recepciones = cargar_recepciones()
+            mostrar_recepciones(recepciones)
+
+        # Buscar una recepción por guía
+        elif opcion == "3":
+
+            guia = input("Ingrese el número de guía: ").strip()
+            datos = buscar_recepcion(guia)
+
+            if datos == None:
+                print("No se encontró la recepción.")
+            else:
+                print("\n===== RECEPCIÓN ENCONTRADA =====")
+                mostrar_recepcion(datos)
+
+        # Salir del programa
+        elif opcion == "4":
+
+            print("Programa finalizado.")
+            break
+
+        else:
+
+            print("Opción incorrecta. Intente nuevamente.")
+
+
+menu()
