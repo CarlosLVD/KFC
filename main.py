@@ -11,7 +11,8 @@ from utilidades import (
     validar_cantidad,
     calcular_diferencia,
     mostrar_recepcion,
-    mostrar_recepciones
+    mostrar_recepciones,
+    limpiar_texto
 )
 
 
@@ -70,6 +71,11 @@ def menu():
             if not validar_cantidad(recibidas, permitir_cero=True):
                 print("La cantidad recibida no puede ser negativa.")
                 continue
+
+            guia = guia.upper()
+            proveedor = limpiar_texto(proveedor)
+            producto = limpiar_texto(producto)
+            presentacion = limpiar_texto(presentacion)
 
             solicitadas = int(solicitadas)
             recibidas = int(recibidas)
