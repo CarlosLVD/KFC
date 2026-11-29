@@ -3,7 +3,8 @@ from almacenamiento import (
     cargar_recepciones,
     agregar_recepcion,
     buscar_recepcion,
-    existe_guia
+    existe_guia,
+    buscar_por_texto
 )
 from utilidades import (
     validar_guia,
@@ -12,7 +13,8 @@ from utilidades import (
     calcular_diferencia,
     mostrar_recepcion,
     mostrar_recepciones,
-    limpiar_texto
+    limpiar_texto,
+    mostrar_tabla
 )
 
 
@@ -25,7 +27,8 @@ def menu():
         print("1. Registrar recepción")
         print("2. Mostrar recepciones")
         print("3. Buscar recepción por guía")
-        print("4. Salir")
+        print("4. Buscar por proveedor o producto")
+        print("5. Salir")
 
         opcion = input("Seleccione una opción: ").strip()
 
@@ -107,8 +110,20 @@ def menu():
                 print("\n===== RECEPCIÓN ENCONTRADA =====")
                 mostrar_recepcion(datos)
 
-        # Salir del programa
+        # Buscar por proveedor o producto
         elif opcion == "4":
+
+            texto = input("Escriba el proveedor o producto a buscar: ").strip()
+
+            if texto == "":
+                print("Debe escribir algo para buscar.")
+                continue
+
+            resultados = buscar_por_texto(texto)
+            mostrar_tabla(resultados, "RESULTADOS DE LA BÚSQUEDA")
+
+        # Salir del programa
+        elif opcion == "5":
 
             print("Programa finalizado.")
             break
