@@ -66,3 +66,16 @@ def mostrar_recepcion(datos):
         print("Faltantes:", diferencia)
     elif diferencia < 0:
         print("Unidades adicionales:", abs(diferencia))
+
+
+# Mostrar una lista de recepciones con todos sus datos
+def mostrar_recepciones(recepciones):
+
+    if len(recepciones) == 0:
+        print("No hay recepciones para mostrar.")
+        return
+
+    print("\n===== RECEPCIONES =====")
+
+    for datos in recepciones:
+        mostrar_recepcion(datos)
