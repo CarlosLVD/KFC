@@ -37,3 +37,32 @@ def limpiar_texto(texto):
 # Calcular la diferencia (se usa en varios lugares, por eso es una función)
 def calcular_diferencia(solicitadas, recibidas):
     return solicitadas - recibidas
+
+
+# Saber el estado de una recepción según su diferencia
+def obtener_estado(diferencia):
+    if diferencia > 0:
+        return "INCOMPLETA"
+    elif diferencia < 0:
+        return "EXCEDENTE"
+    else:
+        return "CONFORME"
+
+
+# Mostrar los datos de una recepción
+def mostrar_recepcion(datos):
+
+    diferencia = int(datos[6])
+
+    print("\nNúmero de guía:", datos[0])
+    print("Proveedor:", datos[1])
+    print("Producto:", datos[2])
+    print("Presentación:", datos[3])
+    print("Cantidad solicitada:", datos[4])
+    print("Cantidad recibida:", datos[5])
+    print("Estado:", obtener_estado(diferencia))
+
+    if diferencia > 0:
+        print("Faltantes:", diferencia)
+    elif diferencia < 0:
+        print("Unidades adicionales:", abs(diferencia))
