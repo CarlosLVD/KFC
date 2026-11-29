@@ -118,3 +118,24 @@ def filtrar_incompletas(recepciones):
             incompletas.append(datos)
 
     return incompletas
+
+
+# Ordenar por guía de A a Z con el método de selección (Tema 3)
+def ordenar_por_guia(recepciones):
+
+    lista = recepciones[:]      # copia, para no cambiar la lista original
+    n = len(lista)
+
+    for i in range(n - 1):
+
+        menor = i
+
+        for j in range(i + 1, n):
+            if lista[j][0].upper() < lista[menor][0].upper():
+                menor = j
+
+        auxiliar = lista[i]
+        lista[i] = lista[menor]
+        lista[menor] = auxiliar
+
+    return lista
