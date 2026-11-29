@@ -26,3 +26,14 @@ def validar_cantidad(cantidad, permitir_cero=False):
 
     except ValueError:
         return False
+
+
+# Quitar espacios de sobra: "  Yuli   Alva " pasa a "Yuli Alva" (Tema 4)
+def limpiar_texto(texto):
+    palabras = texto.split()
+    return " ".join(palabras)
+
+
+# Calcular la diferencia (se usa en varios lugares, por eso es una función)
+def calcular_diferencia(solicitadas, recibidas):
+    return solicitadas - recibidas
