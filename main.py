@@ -1,3 +1,4 @@
+# Importar funciones de los módulos
 from almacenamiento import (
     cargar_recepciones,
     agregar_recepcion,
@@ -189,11 +190,19 @@ def menu():
         elif opcion == "8":
 
             guia = input("Ingrese el número de guía a eliminar: ").strip()
+            datos = buscar_recepcion(guia)
 
-            if eliminar_recepcion(guia):
-                print("Recepción eliminada.")
-            else:
+            if datos == None:
                 print("No se encontró la recepción.")
+            else:
+                mostrar_recepcion(datos)
+                respuesta = input("¿Seguro que desea eliminarla? (s/n): ").strip().lower()
+
+                if respuesta == "s":
+                    eliminar_recepcion(guia)
+                    print("Recepción eliminada.")
+                else:
+                    print("Operación cancelada.")
 
         # Salir del programa
         elif opcion == "9":
