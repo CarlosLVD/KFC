@@ -157,3 +157,39 @@ def ordenar_por_faltantes(recepciones):
                 lista[j + 1] = auxiliar
 
     return lista
+
+
+# Reporte por proveedor usando arreglos paralelos (Tema 4)
+def mostrar_reporte_proveedores(recepciones):
+
+    if len(recepciones) == 0:
+        print("No hay recepciones registradas.")
+        return
+
+    # Tres listas paralelas: la posición i de cada una es del mismo proveedor
+    proveedores = []
+    cantidad_recepciones = []
+    faltantes = []
+
+    for datos in recepciones:
+
+        nombre = datos[1]
+
+        if nombre in proveedores:
+            i = proveedores.index(nombre)
+        else:
+            proveedores.append(nombre)
+            cantidad_recepciones.append(0)
+            faltantes.append(0)
+            i = len(proveedores) - 1
+
+        cantidad_recepciones[i] += 1
+
+        if int(datos[6]) > 0:
+            faltantes[i] += int(datos[6])
+
+    print("\n===== REPORTE POR PROVEEDOR =====")
+
+    for i in range(len(proveedores)):
+        print(proveedores[i], "- recepciones:", cantidad_recepciones[i],
+              "- faltantes:", faltantes[i])
