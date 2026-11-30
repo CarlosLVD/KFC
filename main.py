@@ -4,7 +4,8 @@ from almacenamiento import (
     agregar_recepcion,
     buscar_recepcion,
     existe_guia,
-    buscar_por_texto
+    buscar_por_texto,
+    actualizar_recepcion
 )
 from utilidades import (
     validar_guia,
@@ -33,7 +34,8 @@ def menu():
         print("4. Buscar por proveedor o producto")
         print("5. Ver recepciones incompletas")
         print("6. Ordenar recepciones")
-        print("7. Salir")
+        print("7. Editar cantidades de una recepción")
+        print("8. Salir")
 
         opcion = input("Seleccione una opción: ").strip()
 
@@ -151,8 +153,39 @@ def menu():
             else:
                 print("Opción incorrecta.")
 
-        # Salir del programa
+        # Modificar las cantidades de una recepción
         elif opcion == "7":
+
+            guia = input("Ingrese el número de guía a editar: ").strip()
+            datos = buscar_recepcion(guia)
+
+            if datos == None:
+                print("No se encontró la recepción.")
+                continue
+
+            print("\nDatos actuales:")
+            mostrar_recepcion(datos)
+
+            solicitadas = input("Nueva cantidad solicitada: ").strip()
+
+            if not validar_cantidad(solicitadas):
+                print("La cantidad solicitada debe ser mayor que cero.")
+                continue
+
+            recibidas = input("Nueva cantidad recibida: ").strip()
+
+            if not validar_cantidad(recibidas, permitir_cero=True):
+                print("La cantidad recibida no puede ser negativa.")
+                continue
+
+            diferencia = calcular_diferencia(int(solicitadas), int(recibidas))
+            actualizar_recepcion(guia, int(solicitadas), int(recibidas), diferencia)
+
+            print("Recepción actualizada.")
+            mostrar_recepcion(buscar_recepcion(guia))
+
+        # Salir del programa
+        elif opcion == "8":
 
             print("Programa finalizado.")
             break
