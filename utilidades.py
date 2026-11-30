@@ -193,3 +193,83 @@ def mostrar_reporte_proveedores(recepciones):
     for i in range(len(proveedores)):
         print(proveedores[i], "- recepciones:", cantidad_recepciones[i],
               "- faltantes:", faltantes[i])
+
+
+# Sumar los faltantes con un bucle (Tema 7: para comparar con la recursiva)
+def total_faltantes_bucle(recepciones):
+
+    total = 0
+
+    for datos in recepciones:
+
+        if int(datos[6]) > 0:
+            total += int(datos[6])
+
+    return total
+
+
+# Sumar los faltantes con recursividad: reducir, detener y retornar (Tema 7)
+def total_faltantes_recursivo(recepciones, indice):
+
+    # DETENER: ya se revisaron todas las recepciones
+    if indice == len(recepciones):
+        return 0
+
+    faltantes = 0
+
+    if int(recepciones[indice][6]) > 0:
+        faltantes = int(recepciones[indice][6])
+
+    # REDUCIR: se pasa a la siguiente posición. RETORNAR: se suma el resultado
+    return faltantes + total_faltantes_recursivo(recepciones, indice + 1)
+
+
+# Mostrar un resumen de todas las recepciones
+def mostrar_resumen(recepciones):
+
+    if len(recepciones) == 0:
+        print("No hay recepciones registradas.")
+        return
+
+    conformes = 0
+    incompletas = 0
+    con_adicionales = 0
+    total_solicitadas = 0
+    total_recibidas = 0
+
+    for datos in recepciones:
+
+        total_solicitadas += int(datos[4])
+        total_recibidas += int(datos[5])
+
+        estado = obtener_estado(int(datos[6]))
+
+        if estado == "INCOMPLETA":
+            incompletas += 1
+        elif estado == "EXCEDENTE":
+            con_adicionales += 1
+        else:
+            conformes += 1
+
+    cumplimiento = total_recibidas / total_solicitadas * 100
+
+    print("\n===== RESUMEN =====")
+    print("Total de recepciones:", len(recepciones))
+    print("Conformes:", conformes)
+    print("Incompletas:", incompletas)
+    print("Con unidades adicionales:", con_adicionales)
+    print("Total solicitado:", total_solicitadas)
+    print("Total recibido:", total_recibidas)
+    print("Cumplimiento:", round(cumplimiento, 1), "%")
+
+    # COMPROBAR: los dos métodos deben dar el mismo resultado (Tema 7)
+    con_bucle = total_faltantes_bucle(recepciones)
+    con_recursion = total_faltantes_recursivo(recepciones, 0)
+
+    print("Total de faltantes (con bucle):", con_bucle)
+    print("Total de faltantes (recursivo):", con_recursion)
+
+    if con_bucle == con_recursion:
+        print("Comprobación: ambos resultados coinciden.")
+    else:
+        print("Comprobación: los resultados NO coinciden.")
