@@ -1,11 +1,11 @@
-# Importar funciones de los módulos
 from almacenamiento import (
     cargar_recepciones,
     agregar_recepcion,
     buscar_recepcion,
     existe_guia,
     buscar_por_texto,
-    actualizar_recepcion
+    actualizar_recepcion,
+    eliminar_recepcion
 )
 from utilidades import (
     validar_guia,
@@ -35,7 +35,8 @@ def menu():
         print("5. Ver recepciones incompletas")
         print("6. Ordenar recepciones")
         print("7. Editar cantidades de una recepción")
-        print("8. Salir")
+        print("8. Eliminar una recepción")
+        print("9. Salir")
 
         opcion = input("Seleccione una opción: ").strip()
 
@@ -184,8 +185,18 @@ def menu():
             print("Recepción actualizada.")
             mostrar_recepcion(buscar_recepcion(guia))
 
-        # Salir del programa
+        # Eliminar una recepción
         elif opcion == "8":
+
+            guia = input("Ingrese el número de guía a eliminar: ").strip()
+
+            if eliminar_recepcion(guia):
+                print("Recepción eliminada.")
+            else:
+                print("No se encontró la recepción.")
+
+        # Salir del programa
+        elif opcion == "9":
 
             print("Programa finalizado.")
             break
