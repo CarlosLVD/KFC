@@ -193,3 +193,32 @@ def mostrar_reporte_proveedores(recepciones):
     for i in range(len(proveedores)):
         print(proveedores[i], "- recepciones:", cantidad_recepciones[i],
               "- faltantes:", faltantes[i])
+
+
+# Sumar los faltantes con un bucle (Tema 7: para comparar con la recursiva)
+def total_faltantes_bucle(recepciones):
+
+    total = 0
+
+    for datos in recepciones:
+
+        if int(datos[6]) > 0:
+            total += int(datos[6])
+
+    return total
+
+
+# Sumar los faltantes con recursividad: reducir, detener y retornar (Tema 7)
+def total_faltantes_recursivo(recepciones, indice):
+
+    # DETENER: ya se revisaron todas las recepciones
+    if indice == len(recepciones):
+        return 0
+
+    faltantes = 0
+
+    if int(recepciones[indice][6]) > 0:
+        faltantes = int(recepciones[indice][6])
+
+    # REDUCIR: se pasa a la siguiente posición. RETORNAR: se suma el resultado
+    return faltantes + total_faltantes_recursivo(recepciones, indice + 1)
