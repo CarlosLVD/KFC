@@ -1,4 +1,3 @@
-# Importar funciones de los módulos
 from almacenamiento import (
     cargar_recepciones,
     agregar_recepcion,
@@ -6,7 +5,9 @@ from almacenamiento import (
     existe_guia,
     buscar_por_texto,
     actualizar_recepcion,
-    eliminar_recepcion
+    eliminar_recepcion,
+    crear_respaldo,
+    restaurar_respaldo
 )
 from utilidades import (
     validar_guia,
@@ -41,7 +42,9 @@ def menu():
         print("8. Eliminar una recepción")
         print("9. Ver resumen")
         print("10. Reporte por proveedor")
-        print("11. Salir")
+        print("11. Crear respaldo (archivo binario)")
+        print("12. Restaurar respaldo")
+        print("13. Salir")
 
         opcion = input("Seleccione una opción: ").strip()
 
@@ -220,8 +223,29 @@ def menu():
             recepciones = cargar_recepciones()
             mostrar_reporte_proveedores(recepciones)
 
-        # Salir del programa
+        # Crear la copia de seguridad
         elif opcion == "11":
+
+            if crear_respaldo():
+                print("Respaldo creado en el archivo respaldo.dat")
+            else:
+                print("No hay datos para respaldar.")
+
+        # Restaurar la copia de seguridad
+        elif opcion == "12":
+
+            respuesta = input("Esto reemplazará los datos actuales. ¿Continuar? (s/n): ").strip().lower()
+
+            if respuesta == "s":
+                if restaurar_respaldo():
+                    print("Respaldo restaurado correctamente.")
+                else:
+                    print("No existe ningún respaldo.")
+            else:
+                print("Operación cancelada.")
+
+        # Salir del programa
+        elif opcion == "13":
 
             print("Programa finalizado.")
             break
