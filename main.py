@@ -19,7 +19,9 @@ from utilidades import (
     mostrar_tabla,
     filtrar_incompletas,
     ordenar_por_guia,
-    ordenar_por_faltantes
+    ordenar_por_faltantes,
+    mostrar_resumen,
+    mostrar_reporte_proveedores
 )
 
 
@@ -37,7 +39,9 @@ def menu():
         print("6. Ordenar recepciones")
         print("7. Editar cantidades de una recepción")
         print("8. Eliminar una recepción")
-        print("9. Salir")
+        print("9. Ver resumen")
+        print("10. Reporte por proveedor")
+        print("11. Salir")
 
         opcion = input("Seleccione una opción: ").strip()
 
@@ -204,8 +208,20 @@ def menu():
                 else:
                     print("Operación cancelada.")
 
-        # Salir del programa
+        # Mostrar el resumen
         elif opcion == "9":
+
+            recepciones = cargar_recepciones()
+            mostrar_resumen(recepciones)
+
+        # Mostrar el reporte por proveedor
+        elif opcion == "10":
+
+            recepciones = cargar_recepciones()
+            mostrar_reporte_proveedores(recepciones)
+
+        # Salir del programa
+        elif opcion == "11":
 
             print("Programa finalizado.")
             break
