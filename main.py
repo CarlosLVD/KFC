@@ -15,7 +15,9 @@ from utilidades import (
     mostrar_recepciones,
     limpiar_texto,
     mostrar_tabla,
-    filtrar_incompletas
+    filtrar_incompletas,
+    ordenar_por_guia,
+    ordenar_por_faltantes
 )
 
 
@@ -30,7 +32,8 @@ def menu():
         print("3. Buscar recepción por guía")
         print("4. Buscar por proveedor o producto")
         print("5. Ver recepciones incompletas")
-        print("6. Salir")
+        print("6. Ordenar recepciones")
+        print("7. Salir")
 
         opcion = input("Seleccione una opción: ").strip()
 
@@ -131,8 +134,25 @@ def menu():
             incompletas = filtrar_incompletas(recepciones)
             mostrar_tabla(incompletas, "RECEPCIONES INCOMPLETAS")
 
-        # Salir del programa
+        # Ordenar las recepciones
         elif opcion == "6":
+
+            print("\n1. Por número de guía (A-Z)")
+            print("2. Por faltantes (de mayor a menor)")
+            criterio = input("Seleccione el orden: ").strip()
+            recepciones = cargar_recepciones()
+
+            if criterio == "1":
+                ordenadas = ordenar_por_guia(recepciones)
+                mostrar_tabla(ordenadas, "ORDENADAS POR GUÍA")
+            elif criterio == "2":
+                ordenadas = ordenar_por_faltantes(recepciones)
+                mostrar_tabla(ordenadas, "ORDENADAS POR FALTANTES")
+            else:
+                print("Opción incorrecta.")
+
+        # Salir del programa
+        elif opcion == "7":
 
             print("Programa finalizado.")
             break
